@@ -1,0 +1,249 @@
+// Theme Enterprise Colors - Backend CSS Overrides
+// Applied after all other backend assets; targets the main navigation bar
+
+// Main backoffice navigation bar: white background, black text and icons
+.o_main_navbar {
+    --NavBar-entry-color: #000000;
+    --NavBar-entry-color--active: #000;
+    --NavBar-entry-color--hover: #000;
+
+    --NavBar-entry-borderColor-active: #017e84;
+
+    --NavBar-entry-backgroundColor: #ffffff;
+    --NavBar-entry-backgroundColor--active: #e6f2f3;
+    --NavBar-entry-backgroundColor--hover: #e7e9ed;
+    --NavBar-entry-backgroundColor--focus: #e7e9ed;
+
+    --NavBar-entry-margin-left:1px;
+    --NavBar-entry-margin-right:1px;
+
+    --NavBar-brand-color: #000000;
+
+    --o-navbar-badge-bg: #dc3545;
+    --o-navbar-badge-color: #FFF;
+    --o-navbar-badge-text-shadow: none;
+
+    --Dropdown_menu-margin-y: 4px;
+
+    
+
+
+    background-color: #ffffff;
+    color: #000000;
+    border-bottom: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    .o_menu_brand,
+    .o_navbar_apps_menu .dropdown-toggle,
+    .o_nav_entry,
+    .dropdown-toggle:not(.o-dropdown-toggle-custo),
+    .o_menu_toggle {
+        height: calc(var(--o-navbar-height) - 20px);
+        border-radius: 0.25rem;
+    }
+
+    a.o_menu_brand{
+        display: none !important;
+    }
+
+    .oi-apps.o_apps_grid_icon:before{
+        padding-left: 5px;
+    }
+}
+
+.o_searchview:focus-within {
+    border-color: #74b4b9;
+}
+
+.o-mail-MessagingMenu-headerFilter.o-active {
+    background-color: rgba(1, 126, 132, 0.075);
+    border-color: rgba(1, 126, 132, 0.1);
+}
+
+.o_base_settings_view .o_form_renderer {
+    --settings__tab-bg--active: #e6f2f3;
+}
+
+.btn-secondary {
+    --btn-color: #111827;
+    --btn-bg: #e7e9ed;
+    --btn-border-color: #e7e9ed;
+    --btn-hover-color: #000;
+    --btn-hover-bg: #d8dadd;
+    --btn-hover-border-color: #d8dadd;
+    --btn-focus-shadow-rgb: 199, 202, 207;
+    --btn-active-color: #000;
+    --btn-active-bg: #e6f2f3;
+    --btn-active-border-color: #017e84;
+    --btn-active-shadow: 0;
+    --btn-disabled-color: #000;
+    --btn-disabled-bg: #e7e9ed;
+    --btn-disabled-border-color: #e7e9ed;
+}
+.o_input {
+    padding: 1px 0;
+}
+
+.o_searchview:focus-within + .o_searchview_dropdown_toggler {
+    border-top-color: #74b4b9;
+    border-right-color: #74b4b9;
+    border-bottom-color: #74b4b9;
+}
+
+.o-dropdown.btn-secondary.show, .o-dropdown.btn-outline-secondary.show {
+    color: #000;
+    background-color: #e6f2f3;
+    border-color: #017e84;
+}
+
+.btn-outline-secondary {
+    --btn-active-color:#000;
+    --btn-active-bg: #e6f2f3;
+    --btn-active-border-color: #017e84;
+}
+
+.list-group {
+    --list-group-color: var(--body-color);
+    --list-group-bg: white;
+    --list-group-border-color: var(--border-color);
+    --list-group-border-width: var(--border-width);
+    --list-group-border-radius: 0;
+    --list-group-item-padding-x: 16px;
+    --list-group-item-padding-y: 8px;
+    --list-group-action-color: var(--secondary-color);
+    --list-group-action-hover-color: #111827;
+    --list-group-action-hover-bg: rgba(0, 0, 0, 0.08);
+    --list-group-action-active-color: var(--body-color);
+    --list-group-action-active-bg: var(--secondary-bg);
+    --list-group-disabled-color: var(--secondary-color);
+    --list-group-disabled-bg: white;
+    --list-group-active-color: #017e84;
+    --list-group-active-bg: #e6f2f3;
+    --list-group-active-border-color: #017e84;
+}
+
+.popover{
+    box-shadow: var(--popover-box-shadow);
+}
+
+
+
+.o_navbar_apps_menu .dropdown-toggle {
+    --NavBar-entry-padding-left: 12px !important;
+}
+
+// Apps menu button: show current app icon by default, reveal grid icon on hover
+.o_navbar_apps_menu .dropdown-toggle.o_has_app_icon {
+    position: relative;
+
+    .o_apps_grid_icon {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .o_apps_app_icon {
+        position: absolute;
+        height: 26px;
+        width: 26px;
+        object-fit: contain;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        border-radius: 4px;
+    }
+
+    &:hover {
+        .o_apps_grid_icon {
+            opacity: 1;
+        }
+
+        .o_apps_app_icon {
+            opacity: 0;
+        }
+    }
+}
+
+
+
+.o_menu_systray.o_website_systray .o_nav_entry, 
+.o_menu_systray.o_website_systray .o_menu_systray_item > a, 
+.o_menu_systray.o_website_systray .o_menu_systray_item > button, 
+.o_menu_systray.o_website_systray .o_user_menu {
+    --NavBar-entry-borderColor-active: transparent;
+    height: auto;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.o-website-btn-custo-primary {
+    --btn-color: #FFF;
+    --btn-bg: #714B67;
+    --btn-border-color: #714B67;
+    --btn-hover-color: #FFF;
+    --btn-hover-bg: #604058;
+    --btn-hover-border-color: #5a3c52;
+    --btn-focus-shadow-rgb: 134, 102, 126;
+    --btn-active-color: #FFF;
+    --btn-active-bg: #5a3c52;
+    --btn-active-border-color: #55384d;
+    --btn-active-shadow: 0;
+    --btn-disabled-color: #FFF;
+    --btn-disabled-bg: #714B67;
+    --btn-disabled-border-color: #714B67;
+}
+
+.o-website-btn-custo-secondary {
+    --btn-color: #111827;
+    --btn-bg: #f2f2f2;
+    --btn-border-color: #f2f2f2;
+    --btn-hover-color: #000;
+    --btn-hover-bg: #e6e6e6;
+    --btn-hover-border-color: #f4f4f4;
+    --btn-focus-shadow-rgb: 208, 210, 212;
+    --btn-active-color: #000;
+    --btn-active-bg: whitesmoke;
+    --btn-active-border-color: #f4f4f4;
+    --btn-active-shadow: 0;
+    --btn-disabled-color: #000;
+    --btn-disabled-bg: #f2f2f2;
+    --btn-disabled-border-color: #f2f2f2;
+}
+.o_main_navbar .o_menu_brand, 
+.o_main_navbar .o_nav_entry, 
+.o_main_navbar .dropdown-toggle:not(.o-dropdown-toggle-custo), 
+.o_main_navbar .o_menu_toggle {
+    line-height: calc(var(--o-navbar-height) - 20px);
+}
+
+.o_menu_systray.o_website_systray .o_user_menu {
+    border-right: none;
+}
+
+.o_menu_systray.o_website_systray {
+    --NavBar-entry-margin-left: 4px;
+    --NavBar-entry-margin-right: 4px;
+    --NavBar-separator-margin-v: 0;
+    --border-color: #d8dadd;
+    --NavBar-entry-borderRadius: 0;
+}
+
+:root {
+
+    --Notebook__link-background-color: #F9FAFB;
+    --nav-tabs-border-width: 1px;
+    --nav-tabs-border-width:1px
+    --nav-tabs-border-radius:0px;
+    --nav-tabs-border-radius:0px;
+
+    --mail-DiscussSidebar-itemActiveBgColor: #e6f2f3;
+    --mail-DiscussSidebar-itemActiveOutlineColor: #80bfc2;
+
+    --link-color: #017e84;
+    --link-hover-color: #01585c;
+    --link-color-rgb: 1, 126, 132;
+    --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}

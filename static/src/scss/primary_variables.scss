@@ -1,0 +1,11 @@
+// Theme Enterprise Colors - Primary Variable Overrides
+// Loaded via web._assets_primary_variables (prepended) so these take precedence
+// over Odoo's !default declarations in primary_variables.scss
+
+// Primary brand color → Odoo Enterprise purple-brown (#714B67)
+// Controls: primary action buttons, active states, links, focus borders
+$o-brand-primary: #714B67;
+
+// List view record selection checkbox → Odoo Enterprise teal (#017e84)
+$form-check-input-checked-bg-color: #017e84;
+$form-check-input-checked-border-color: #017e84;
