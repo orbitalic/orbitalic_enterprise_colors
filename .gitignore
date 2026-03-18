@@ -1,13 +1,8 @@
 ModelViewer/
 Jupyter/
 images/
-shopbox/
 Analysis/
-*.xlsx
-*.zip
-*.txt
 app/helper.py
-*.xml
 *.iml
 .credentials/
 
@@ -66,7 +61,6 @@ coverage.xml
 
 # Translations
 *.mo
-*.pot
 
 # Django stuff:
 *.log

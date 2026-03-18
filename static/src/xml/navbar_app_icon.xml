@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <!--
+    Patch the desktop apps menu button to show the current app icon by default,
+    and smoothly reveal the grid (oi-apps) icon on hover.
+  -->
+  <t t-name="web.NavBar.AppsMenu" t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+    <xpath expr="//button[@data-hotkey='h']" position="replace">
+      <button data-hotkey="h" title="Home Menu"
+              t-att-class="{'o_has_app_icon': currentApp and currentApp.webIconData}">
+        <i class="oi oi-apps o_apps_grid_icon" />
+        <img t-if="currentApp and currentApp.webIconData"
+             class="o_apps_app_icon"
+             t-attf-src="{{currentApp.webIconData}}"
+             alt="" />
+        <span t-if="currentApp and currentApp.name" style="margin-left: 12px !important;"><t t-esc="currentApp.name"/></span>
+      </button>
+    </xpath>
+  </t>
+
+</templates>
