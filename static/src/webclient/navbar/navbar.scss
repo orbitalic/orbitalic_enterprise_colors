@@ -1,0 +1,53 @@
+$oec-menu-toggle-icon-size: 26px;
+
+.o_main_navbar .o_menu_toggle {
+    --NavBar-entry-padding-left: 10px;
+    --NavBar-entry-padding-right: 10px;
+
+    flex-shrink: 0;
+    text-decoration: none;
+
+    .o_menu_toggle_icon {
+        flex-shrink: 0;
+        margin: 0 6px;
+        overflow: visible;
+    }
+
+    .o_menu_brand_icon {
+        flex-shrink: 0;
+        width: $oec-menu-toggle-icon-size;
+        height: $oec-menu-toggle-icon-size;
+        margin-right: 8px;
+        object-fit: contain;
+    }
+
+    .o_menu_brand {
+        margin: 0;
+        padding: 0;
+        white-space: nowrap;
+    }
+
+    &.hasImage .o_menu_toggle_icon {
+        position: absolute;
+        left: 10px;
+        margin: 0;
+    }
+
+    &.o_menu_toggle_back .o_menu_toggle_icon {
+        margin: 0;
+    }
+
+    @include media-breakpoint-down(md) {
+        --NavBar-entry-padding-left: 16px;
+
+        color: $o-brand-primary;
+
+        .o_menu_toggle_icon {
+            margin: 0;
+        }
+
+        &.hasImage .o_menu_toggle_icon {
+            position: static;
+        }
+    }
+}

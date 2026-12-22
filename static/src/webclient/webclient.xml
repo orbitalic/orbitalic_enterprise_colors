@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <t t-name="orbitalic_enterprise_colors.WebClient" t-inherit="web.WebClient" t-inherit-mode="primary">
+    <xpath expr="//ActionContainer" position="before">
+      <HomeMenu t-if="homeMenu.hasHomeMenu" />
+    </xpath>
+  </t>
+
+</templates>

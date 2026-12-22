@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <t t-name="orbitalic_enterprise_colors.MenuToggleIcon">
+    <svg class="o_menu_toggle_icon" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+      <g t-foreach="[0, 1, 2]" t-as="row" t-key="row" t-attf-id="o_menu_toggle_row_{{row}}">
+        <rect t-foreach="[0, 1, 2]" t-as="column" t-key="column"
+              t-att-x="column * 5" t-att-y="row * 5" width="4" height="4" />
+      </g>
+    </svg>
+  </t>
+
+  <t t-inherit="web.NavBar" t-inherit-mode="extension">
+    <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="replace" />
+    <xpath expr="//t[@t-if='!this.ui.isSmall']" position="attributes">
+      <attribute name="t-if">!this.ui.isSmall and !homeMenu.hasHomeMenu</attribute>
+    </xpath>
+  </t>
+
+  <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+    <xpath expr="//t[@t-if='this.ui.isSmall']" position="replace">
+      <a t-if="this.ui.isSmall or !isScopedApp"
+         href="/odoo"
+         class="o_menu_toggle border-0"
+         t-att-class="{
+           'hasImage': !homeMenu.hasHomeMenu and currentApp?.webIconData,
+           'o_menu_toggle_back': homeMenu.hasHomeMenu,
+           'invisible': homeMenu.hasHomeMenu and !homeMenu.hasBackgroundAction,
+         }"
+         t-att-title="menuToggleTitle"
+         data-hotkey="h"
+         t-ref="menuApps"
+         t-on-click.prevent="onMenuToggleClick">
+        <t t-if="this.ui.isSmall" t-call="web.NavBar.AppsMenu.Sidebar" />
+        <t t-if="!this.ui.isSmall or homeMenu.hasHomeMenu" t-call="orbitalic_enterprise_colors.MenuToggleIcon" />
+        <t t-if="!this.ui.isSmall and !homeMenu.hasHomeMenu and currentApp">
+          <img t-if="currentApp.webIconData" class="o_menu_brand_icon" t-att-src="currentApp.webIconData" alt="" />
+          <span class="o_menu_brand" t-att-data-menu-xmlid="currentApp.xmlid" t-att-data-section="currentApp.id" t-esc="currentApp.name" />
+        </t>
+      </a>
+    </xpath>
+    <xpath expr="//t[@t-else='']" position="attributes">
+      <attribute name="t-else" />
+      <attribute name="t-if">!this.ui.isSmall and isScopedApp</attribute>
+    </xpath>
+  </t>
+
+  <t t-inherit="web.NavBar.AppsMenu.Sidebar" t-inherit-mode="extension">
+    <xpath expr="//i[hasclass('fa-bars')]" position="attributes">
+      <attribute name="t-if">!homeMenu.hasHomeMenu</attribute>
+    </xpath>
+  </t>
+
+</templates>
