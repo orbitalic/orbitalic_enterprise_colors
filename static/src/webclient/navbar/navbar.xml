@@ -12,13 +12,13 @@
 
   <t t-inherit="web.NavBar" t-inherit-mode="extension">
     <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="replace" />
-    <xpath expr="//t[@t-if='!this.ui.isSmall']" position="attributes">
+    <xpath expr="//t[t[@t-call='web.NavBar.SectionsMenu']]" position="attributes">
       <attribute name="t-if">!this.ui.isSmall and !homeMenu.hasHomeMenu</attribute>
     </xpath>
   </t>
 
   <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
-    <xpath expr="//t[@t-if='this.ui.isSmall']" position="replace">
+    <xpath expr="//t[a[hasclass('o_menu_toggle')]]" position="replace">
       <a t-if="this.ui.isSmall or !isScopedApp"
          href="/odoo"
          class="o_menu_toggle border-0"
@@ -39,7 +39,7 @@
         </t>
       </a>
     </xpath>
-    <xpath expr="//t[@t-else='']" position="attributes">
+    <xpath expr="//t[div[hasclass('o_navbar_apps_menu')]]" position="attributes">
       <attribute name="t-else" />
       <attribute name="t-if">!this.ui.isSmall and isScopedApp</attribute>
     </xpath>

@@ -1,6 +1,6 @@
 {
     'name': 'Orbitalic Enterprise Colors',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'category': 'Tools/UI',
     'summary': 'Override backend colors to match Odoo 19 Enterprise style',
     'description': """

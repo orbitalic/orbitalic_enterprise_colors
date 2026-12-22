@@ -9,6 +9,7 @@ const systrayRegistry = registry.category("systray");
 export class HomeMenuNavBar extends NavBar {
     setup() {
         super.setup();
+        this.ui = useState(useService("ui"));
         this.homeMenu = useState(useService("home_menu"));
         this.systrayState = useState({ isBackendOnly: false });
         this.renderedHomeMenu = false;
